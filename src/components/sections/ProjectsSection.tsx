@@ -13,10 +13,23 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
+    title: "Disaster-Relief-Management-System",
+    description: "A full-stack web application designed to efficiently manage disaster relief efforts, streamline coordination, and enhance real-time response capabilities.",
+    image: {
+      id: "project-1",
+      imageUrl: null,
+      description: "Screenshot disaster-relief-resource-management",
+      imageHint: "disaster-relief-resource-management"
+    },
+    tags: ["React.js", "Node.js", "Axios", "Express.js", "MSSQL"],
+    github: "https://github.com/Aareen098/Disaster-Relief-Management-System-main",
+    live: "https://github.com/Aareen098/Disaster-Relief-Management-System-main",
+  },
+  {
     title: "PhishAware",
     description: "PhishAware is an interactive, web-based learning app that helps users recognize and defend against phishing, fake websites, and social engineering.",
     image: {
-      id: "project-1",
+      id: "project-2",
       imageUrl: "/Screenshot (154).png",
       description: "Screenshot of PhishAware, a phishing awareness simulator.",
       imageHint: "web application security"
@@ -25,19 +38,7 @@ const projects = [
     github: "https://github.com/Aareen098/Phishaware",
     live: "https://phishaware-hazel.vercel.app/",
   },
-  {
-    title: "My Portfolio",
-    description: "A personal portfolio website built with Next.js and Tailwind CSS to showcase my skills and projects. Features a modern, responsive design and a clean user interface.",
-    image: {
-      id: "project-2",
-      imageUrl: "/Screenshot (155).png",
-      description: "Screenshot of My Portfolio project",
-      imageHint: "portfolio website"
-    },
-    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
-    github: "https://github.com/Aareen098/studio",
-    live: "https://studio-nine.vercel.app/",
-  }
+  
 ];
 
 export function ProjectsSection() {
@@ -53,45 +54,49 @@ export function ProjectsSection() {
           <p className="mt-4 text-lg text-primary">A glimpse into what I can do.</p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <Card key={project.title} className="flex flex-col overflow-hidden group h-full">
-              {project.image && (
-                <div className="overflow-hidden">
-                  <Image
-                    src={project.image.imageUrl}
-                    alt={project.image.description}
-                    data-ai-hint={project.image.imageHint}
-                    width={600}
-                    height={400}
-                    className="object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              )}
-              <CardHeader>
-                <CardTitle>{project.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-muted-foreground">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">{tag}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter className="flex gap-2">
-                <Button variant="outline" asChild>
-                  <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="mr-2 h-4 w-4" /> GitHub
-                  </Link>
-                </Button>
-                <Button asChild>
-                  <Link href={project.live} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
+          {projects.map((project) => {
+            const imageUrl = project.image?.imageUrl ?? PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl;
+
+            return (
+              <Card key={project.title} className="flex flex-col overflow-hidden group h-full">
+                {project.image && imageUrl && (
+                  <div className="overflow-hidden">
+                    <Image
+                      src={imageUrl}
+                      alt={project.image.description}
+                      data-ai-hint={project.image.imageHint}
+                      width={600}
+                      height={400}
+                      className="object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+                <CardHeader>
+                  <CardTitle>{project.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-muted-foreground">{project.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary">{tag}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter className="flex gap-2">
+                  <Button variant="outline" asChild>
+                    <Link href={project.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="mr-2 h-4 w-4" /> GitHub
+                    </Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href={project.live} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

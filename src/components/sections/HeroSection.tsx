@@ -14,10 +14,10 @@ export function HeroSection() {
               Aareen Anand
             </h1>
             <p className="mt-4 text-xl font-medium tracking-tight text-primary sm:text-2xl">
-            Front-End Specialist | Cybersecurity Enthusiast
+            Full-Stack Developer 
             </p>
             <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-lg text-muted-foreground">
-            I develop responsive and dynamic web applications with a focus on performance, usability, and security. My goal is to create digital products that not only look great but are reliable and secure from the ground up.
+            I build end-to-end web applications using modern frontend and backend technologies, focusing on performance optimization, clean architecture, and scalable system design. I aim to create applications that are efficient, maintainable, and production-ready.
             </p>
             <div className="mt-10 flex items-center justify-center lg:justify-start gap-4">
               <Button asChild size="lg">

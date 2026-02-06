@@ -12,7 +12,7 @@ const educationData = [
     period: "2025 - Present",
     icon: <GraduationCap className="h-8 w-8 text-primary" />,
     details: "Currently pursuing my post-graduation with a focus on advanced software development, data structures, and algorithms.",
-    grade: null,
+    grade: "CGPA: 7.7",
   },
   {
     degree: "Bachelor of Computer Applications (BCA)",

@@ -5,14 +5,16 @@ import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import React from "react";
+import { FaNodeJs } from 'react-icons/fa';
 import {
   DiReact,
   DiPython,
   DiNodejsSmall,
   DiHtml5,
   DiCss3,
+  DiMongodb, DiLinux, DiMysql
 } from "react-icons/di";
-import { SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiCplusplus } from "react-icons/si";
+import { SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiCplusplus, SiMongodb, SiLinux, SiMysql, SiExpress } from "react-icons/si";
 
 const skills = [
   {
@@ -24,8 +26,16 @@ const skills = [
     icon: <SiTypescript size="4em" className="text-[#3178C6]" />,
   },
   {
-    name: "React",
+    name: "React.js",
     icon: <DiReact size="4em" className="text-[#61DAFB]" />,
+  },
+  {
+    name: "Node.js",
+    icon: <FaNodeJs size="4em" className="text-[green]" />,
+  },
+  {
+    name: "Express.js",
+    icon: <SiExpress size="4em" className="text-[gray]" />,
   },
   {
     name: "Next.js",
@@ -50,6 +60,18 @@ const skills = [
   {
     name: "Tailwind CSS",
     icon: <SiTailwindcss size="4em" className="text-[#06B6D4]" />,
+  },
+  {
+    name: "MongoDb",
+    icon: <SiMongodb size="4em" className="text-[#47A248]" />,
+  },
+  {
+    name: "Linux",
+    icon: <SiLinux size="4em" className="text-[#FCC624]" />,
+  },
+  {
+    name: "My SQL",
+    icon: <SiMysql size="4em" className="text-[#CC0000]" />,
   },
 ];
 
