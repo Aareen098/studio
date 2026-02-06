@@ -75,7 +75,7 @@ export function Header() {
                 </nav>
               </div>
               <Button asChild className="w-full">
-                <Link href="/iimmmgg.jpeg" target="_blank" rel="noopener noreferrer">
+                <Link href="/Aareen Anand Resume (2).pdf" target="_blank" rel="noopener noreferrer">
                     <Download className="mr-2 h-4 w-4" />
                     View CV
                 </Link>
