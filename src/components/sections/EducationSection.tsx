@@ -44,28 +44,33 @@ export function EducationSection() {
           <p className="mt-4 text-lg text-primary">A timeline of my academic journey.</p>
         </div>
         <div className="relative mt-16">
-          <div className="absolute left-0 top-0 h-full w-0.5 bg-border ml-4 md:left-1/2 md:-translate-x-1/2 md:ml-0" aria-hidden="true" />
+          {/* Vertical Line */}
+          <div className="absolute left-4 top-0 h-full w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" aria-hidden="true" />
+          
           <div className="flex flex-col gap-y-12">
             {educationData.map((item, index) => (
               <div
                 key={item.degree}
                 className={cn(
-                  "relative flex",
+                  "relative flex items-center",
+                  // On desktop, position items on either side of the timeline
                   index % 2 === 0 ? "md:justify-start" : "md:justify-end"
                 )}
               >
-                {/* Mobile card - always on the right of the line */}
-                <div className="w-full pl-12 md:hidden">
-                  <EducationCard {...item} />
-                </div>
-
-                {/* Desktop card container */}
-                <div className="hidden md:block md:w-1/2">
-                  <EducationCard {...item} desktopAlign={index % 2 === 0 ? 'right' : 'left'} />
+                {/* This container handles positioning and spacing for the card */}
+                <div className="w-full pl-14 md:w-1/2 md:pl-0">
+                  <div 
+                    className={cn(
+                      // On desktop, add padding to create the gap from the center line
+                      index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
+                    )}
+                  >
+                    <EducationCard {...item} desktopAlign={index % 2 === 0 ? 'right' : 'left'} />
+                  </div>
                 </div>
                 
-                {/* Icon */}
-                <div className="absolute left-0 md:left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary ml-4 md:ml-0 z-10">
+                {/* Icon on the timeline */}
+                <div className="absolute left-4 top-0 -translate-x-1/2 md:left-1/2 bg-background p-2 rounded-full border-2 border-primary z-10">
                   {item.icon}
                 </div>
               </div>
@@ -77,13 +82,14 @@ export function EducationSection() {
   );
 }
 
+// The card component itself
 const EducationCard = ({ degree, institution, period, details, grade, desktopAlign }: typeof educationData[0] & { desktopAlign?: "left" | "right" }) => {
   const isRightAligned = desktopAlign === 'right';
   return (
     <div className={cn(
         "w-full max-w-sm p-6 bg-card rounded-lg shadow-md hover:shadow-primary/20 transition-shadow duration-300",
-        // On desktop, align the card itself within its half-width container and add margin for spacing
-        isRightAligned ? "md:ml-auto md:mr-8" : "md:mr-auto md:ml-8",
+        // On desktop, push card to the edge of its container
+        isRightAligned ? "md:ml-auto" : "md:mr-auto",
     )}>
       <p className={cn("text-sm text-muted-foreground", isRightAligned && "md:text-right")}>{period}</p>
       <h3 className={cn("text-xl font-bold text-foreground mt-1", isRightAligned && "md:text-right")}>{degree}</h3>
