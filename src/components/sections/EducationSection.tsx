@@ -1,5 +1,4 @@
-
-"use client";
+'use client';
 
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
@@ -51,35 +50,24 @@ export function EducationSection() {
               <div
                 key={item.degree}
                 className={cn(
-                  "relative flex items-center",
+                  "relative flex",
                   index % 2 === 0 ? "md:justify-start" : "md:justify-end"
                 )}
               >
-                {/* Mobile view card is always on the right */}
-                <div className="md:hidden w-full">
+                {/* Mobile card - always on the right of the line */}
+                <div className="w-full pl-12 md:hidden">
                   <EducationCard {...item} />
                 </div>
+
+                {/* Desktop card container */}
+                <div className="hidden md:block md:w-1/2">
+                  <EducationCard {...item} desktopAlign={index % 2 === 0 ? 'right' : 'left'} />
+                </div>
                 
-                {/* Desktop view */}
-                {index % 2 === 0 ? (
-                  <>
-                    <div className="absolute left-0 md:left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary ml-4 md:ml-0">
-                      {item.icon}
-                    </div>
-                    <div className="hidden md:block w-1/2 pl-8">
-                      <EducationCard {...item} rightAligned />
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="absolute left-0 md:left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary ml-4 md:ml-0">
-                      {item.icon}
-                    </div>
-                    <div className="hidden md:block w-1/2 pr-8">
-                       <EducationCard {...item} />
-                    </div>
-                  </>
-                )}
+                {/* Icon */}
+                <div className="absolute left-0 md:left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary ml-4 md:ml-0 z-10">
+                  {item.icon}
+                </div>
               </div>
             ))}
           </div>
@@ -89,31 +77,33 @@ export function EducationSection() {
   );
 }
 
-const EducationCard = ({ degree, institution, period, details, grade, rightAligned }: typeof educationData[0] & { rightAligned?: boolean }) => {
+const EducationCard = ({ degree, institution, period, details, grade, desktopAlign }: typeof educationData[0] & { desktopAlign?: "left" | "right" }) => {
+  const isRightAligned = desktopAlign === 'right';
   return (
     <div className={cn(
-        "w-full max-w-sm p-6 bg-card rounded-lg shadow-md hover:shadow-primary/20 transition-shadow duration-300 ml-12 md:ml-0",
-        !rightAligned && "md:ml-auto"
+        "w-full max-w-sm p-6 bg-card rounded-lg shadow-md hover:shadow-primary/20 transition-shadow duration-300",
+        // On desktop, align the card itself within its half-width container and add margin for spacing
+        isRightAligned ? "md:ml-auto md:mr-8" : "md:mr-auto md:ml-8",
     )}>
-      <p className={cn("text-sm text-muted-foreground", !rightAligned && "md:text-right")}>{period}</p>
-      <h3 className={cn("text-xl font-bold text-foreground mt-1", !rightAligned && "md:text-right")}>{degree}</h3>
+      <p className={cn("text-sm text-muted-foreground", isRightAligned && "md:text-right")}>{period}</p>
+      <h3 className={cn("text-xl font-bold text-foreground mt-1", isRightAligned && "md:text-right")}>{degree}</h3>
       <div className={cn(
           "flex items-center mt-2",
-          !rightAligned && "md:justify-end"
+          isRightAligned && "md:justify-end"
       )}>
         <Building className="h-4 w-4 mr-2 text-muted-foreground" />
         <p className="text-md text-primary">{institution}</p>
       </div>
-      <p className={cn("mt-3 text-muted-foreground", !rightAligned && "md:text-right")}>{details}</p>
+      <p className={cn("mt-3 text-muted-foreground", isRightAligned && "md:text-right")}>{details}</p>
       {grade && (
         <div className={cn(
           "flex items-center mt-3 font-semibold",
-          !rightAligned && "md:justify-end"
+          isRightAligned && "md:justify-end"
         )}>
            <Award className="h-4 w-4 mr-2 text-primary" />
           <p>{grade}</p>
         </div>
       )}
     </div>
-  )
+  );
 }

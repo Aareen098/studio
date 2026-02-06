@@ -19,6 +19,11 @@ const certifications = [
     issuer: "Meta",
     link: "https://www.coursera.org/account/accomplishments/verify/W7XXGYDWI3NJ",
   },
+  {
+    title: "Introduction to Generative AI",
+    issuer: "Simplilearn",
+    link: "https://simpli-web.app.link/e/5KNNchDAt0b",
+  },
 ];
 
 export function CertificationsSection() {
