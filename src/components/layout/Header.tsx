@@ -53,7 +53,7 @@ export function Header() {
             <NavLinks />
           </nav>
           <Button asChild>
-            <Link href="/Aareen Anand Resume (2).pdf" target="_blank" rel="noopener noreferrer">
+            <Link href="/Aareen Anand Resume.pdf" target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
                 View CV
             </Link>
