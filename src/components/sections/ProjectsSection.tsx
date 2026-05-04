@@ -13,30 +13,43 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
-    title: "Disaster-Relief-Management-System",
-    description: "A full-stack web application designed to efficiently manage disaster relief efforts, streamline coordination, and enhance real-time response capabilities.",
+    title: "Pehchaan - Voter ID Verification System",
+    description: "A  MERN-based Voter Verification System, integrating a Machine Learning model for identity validation using attributes such as name, DOB, Aadhaar, and address ",
     image: {
       id: "project-1",
-      imageUrl: null,
+      imageUrl: "/Screenshot (229).png",
       description: "Screenshot disaster-relief-resource-management",
       imageHint: "disaster-relief-resource-management"
     },
-    tags: ["React.js", "Node.js", "Axios", "Express.js", "MSSQL"],
-    github: "https://github.com/Aareen098/Disaster-Relief-Management-System-main",
-    live: "https://github.com/Aareen098/Disaster-Relief-Management-System-main",
+    tags: ["React.js", "Node.js", "Axios", "Express.js", "MongoDB", "Machine Learning"],
+    github: "https://github.com/Aareen098/Pehaachan",
+    live: "https://github.com/Aareen098/Pehaachan",
   },
   {
-    title: "PhishAware",
-    description: "PhishAware is an interactive, web-based learning app that helps users recognize and defend against phishing, fake websites, and social engineering.",
+    title: "Vehicle Rental System",
+    description: "The Vehicle Rental System is a web-based application developed using PHP, MySQL, React. It allows users to browse available vehicles and enables admins to manage vehicle listings through CRUD operations.",
     image: {
       id: "project-2",
-      imageUrl: "/Screenshot (154).png",
+      imageUrl: "/Screenshot (230).png",
       description: "Screenshot of PhishAware, a phishing awareness simulator.",
       imageHint: "web application security"
     },
-    tags: ["Next.js", "TypeScript", "Firebase"],
-    github: "https://github.com/Aareen098/Phishaware",
-    live: "https://phishaware-hazel.vercel.app/",
+    tags: ["React", "PHP", "MySQL"],
+    github: "https://github.com/Aareen098/vehicle-rental",
+    live: "https://github.com/Aareen098/vehicle-rental",
+  },
+  {
+    title: "Hospital Management System",
+    description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
+    image: {
+      id: "project-2",
+      imageUrl: "",
+      description: "Screenshot of PhishAware, a phishing awareness simulator.",
+      imageHint: "web application security"
+    },
+    tags: ["Java", "JavaFX", "JDBC", "MySQL"],
+    github: "https://github.com/Aareen098/Hospital-management-system",
+    live: "https://github.com/Aareen098/Hospital-management-system",
   },
   
 ];

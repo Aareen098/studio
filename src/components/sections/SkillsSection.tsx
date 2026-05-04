@@ -12,7 +12,8 @@ import {
   DiNodejsSmall,
   DiHtml5,
   DiCss3,
-  DiMongodb, DiLinux, DiMysql
+  DiJava,
+  DiMongodb, DiLinux, DiMysql,
 } from "react-icons/di";
 import { SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiCplusplus, SiMongodb, SiLinux, SiMysql, SiExpress } from "react-icons/si";
 
@@ -44,6 +45,10 @@ const skills = [
   {
     name: "Python",
     icon: <DiPython size="4em" className="text-[#3776AB]" />,
+  },
+  {
+    name: "Java",
+    icon: <DiJava size="4em" className="text-[#ED8B00]" />,
   },
   {
     name: "C++",
