@@ -67,7 +67,7 @@ export function ProjectsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {
-            // Fallback to placeholder if imageUrl is missing or invalid
+            // Robust fallback logic: if imageUrl is missing, look for placeholder by ID, then a hard fallback.
             const imageUrl = project.image?.imageUrl || PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl || "https://picsum.photos/seed/default/600/400";
 
             return (
