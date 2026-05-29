@@ -14,7 +14,7 @@ import { Github, ExternalLink } from "lucide-react";
 const projects = [
   {
     title: "Pehchaan - Voter ID Verification System",
-    description: "A  MERN-based Voter Verification System, integrating a Machine Learning model for identity validation using attributes such as name, DOB, Aadhaar, and address ",
+    description: "A MERN-based Voter Verification System, integrating a Machine Learning model for identity validation using attributes such as name, DOB, Aadhaar, and address.",
     image: {
       id: "project-1",
       imageUrl: "/Screenshot (229).png",
@@ -67,21 +67,20 @@ export function ProjectsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {
-            const imageUrl = project.image?.imageUrl ?? PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl;
+            // Fallback to placeholder if imageUrl is missing or invalid
+            const imageUrl = project.image?.imageUrl || PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl || "https://picsum.photos/seed/default/600/400";
 
             return (
               <Card key={project.title} className="flex flex-col overflow-hidden group h-full">
-                {imageUrl && (
-                  <div className="overflow-hidden aspect-video relative">
-                    <Image
-                      src={imageUrl}
-                      alt={project.image?.description || project.title}
-                      data-ai-hint={project.image?.imageHint || "web project"}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                )}
+                <div className="overflow-hidden aspect-video relative">
+                  <Image
+                    src={imageUrl}
+                    alt={project.image?.description || project.title}
+                    data-ai-hint={project.image?.imageHint || "web project"}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
                 <CardHeader>
                   <CardTitle className="line-clamp-1">{project.title}</CardTitle>
                 </CardHeader>
