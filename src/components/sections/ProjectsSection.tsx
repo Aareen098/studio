@@ -22,7 +22,7 @@ const projects = [
       imageHint: "pehchaan"
     },
     tags: ["React.js", "Node.js", "Axios", "Express.js", "MongoDB", "Machine Learning"],
-    github: "https://github.com/Aareen098/Pehaachan",
+    github: "https://github.com/Aareen098/Pehchaan",
     live: "https://pehchaan-two.vercel.app/",
   },
   {
@@ -42,16 +42,15 @@ const projects = [
     title: "Hospital Management System",
     description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
     image: {
-      id: "project-2",
+      id: "project-3",
       imageUrl: "/Screenshot (237).png",
-      description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
+      description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL.",
       imageHint: "desktop application"
     },
     tags: ["Java", "JavaFX", "JDBC", "MySQL"],
     github: "https://github.com/Aareen098/Hospital-Management",
     live: "https://github.com/Aareen098/Hospital-Management",
   },
-  
 ];
 
 export function ProjectsSection() {
@@ -72,23 +71,22 @@ export function ProjectsSection() {
 
             return (
               <Card key={project.title} className="flex flex-col overflow-hidden group h-full">
-                {project.image && imageUrl && (
-                  <div className="overflow-hidden">
+                {imageUrl && (
+                  <div className="overflow-hidden aspect-video relative">
                     <Image
                       src={imageUrl}
-                      alt={project.image.description}
-                      data-ai-hint={project.image.imageHint}
-                      width={600}
-                      height={400}
-                      className="object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105"
+                      alt={project.image?.description || project.title}
+                      data-ai-hint={project.image?.imageHint || "web project"}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                 )}
                 <CardHeader>
-                  <CardTitle>{project.title}</CardTitle>
+                  <CardTitle className="line-clamp-1">{project.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{project.description}</p>
+                  <p className="text-muted-foreground line-clamp-3">{project.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <Badge key={tag} variant="secondary">{tag}</Badge>
@@ -96,12 +94,12 @@ export function ProjectsSection() {
                   </div>
                 </CardContent>
                 <CardFooter className="flex gap-2">
-                  <Button variant="outline" asChild>
+                  <Button variant="outline" size="sm" asChild>
                     <Link href={project.github} target="_blank" rel="noopener noreferrer">
                       <Github className="mr-2 h-4 w-4" /> GitHub
                     </Link>
                   </Button>
-                  <Button asChild>
+                  <Button size="sm" asChild>
                     <Link href={project.live} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
                     </Link>

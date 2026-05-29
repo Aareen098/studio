@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useInView } from "@/hooks/use-in-view";
@@ -35,81 +36,68 @@ export function EducationSection() {
   const { ref, inView } = useInView({ threshold: 0.1 });
 
   return (
-    <section id="education" ref={ref} className={cn("py-16 sm:py-24", inView ? "opacity-100 animate-fade-in-up" : "opacity-0")}>
+    <section id="education" ref={ref} className={cn("py-16 sm:py-24 overflow-hidden", inView ? "opacity-100 animate-fade-in-up" : "opacity-0")}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div className="text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             My Education
           </h2>
           <p className="mt-4 text-lg text-primary">A timeline of my academic journey.</p>
         </div>
-        <div className="relative mt-16">
-          {/* Vertical Line */}
+        
+        <div className="relative">
+          {/* Central Vertical Line */}
           <div className="absolute left-4 top-0 h-full w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" aria-hidden="true" />
           
-          <div className="flex flex-col gap-y-12">
+          <div className="space-y-12">
             {educationData.map((item, index) => (
               <div
                 key={item.degree}
                 className={cn(
-                  "relative flex items-center",
-                  // On desktop, position items on either side of the timeline
-                  index % 2 === 0 ? "md:justify-start" : "md:justify-end"
+                  "relative flex flex-col md:flex-row items-center",
+                  index % 2 === 0 ? "md:flex-row-reverse" : ""
                 )}
               >
-                {/* This container handles positioning and spacing for the card */}
-                <div className="w-full pl-14 md:w-1/2 md:pl-0">
+                {/* Timeline Point */}
+                <div className="absolute left-4 top-0 -translate-x-1/2 md:left-1/2 bg-background p-2 rounded-full border-2 border-primary z-10">
+                  <div className="bg-primary/10 rounded-full p-1">
+                    {item.icon}
+                  </div>
+                </div>
+
+                {/* Content Container */}
+                <div className="w-full pl-12 md:w-1/2 md:pl-0">
                   <div 
                     className={cn(
-                      // On desktop, add padding to create the gap from the center line
-                      index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
+                      "transition-all duration-300",
+                      index % 2 === 0 ? "md:pl-12" : "md:pr-12"
                     )}
                   >
-                    <EducationCard {...item} desktopAlign={index % 2 === 0 ? 'right' : 'left'} />
+                    <div className="p-6 bg-card rounded-xl border border-border/50 shadow-lg hover:shadow-primary/5 hover:border-primary/20 transition-all">
+                      <span className="text-xs font-bold text-primary tracking-widest uppercase">{item.period}</span>
+                      <h3 className="text-xl font-bold text-foreground mt-2">{item.degree}</h3>
+                      <div className="flex items-center gap-2 mt-2 text-muted-foreground">
+                        <Building className="h-4 w-4 shrink-0" />
+                        <span className="text-sm font-medium">{item.institution}</span>
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.details}</p>
+                      {item.grade && (
+                        <div className="mt-4 pt-4 border-t border-border/50 flex items-center gap-2">
+                          <Award className="h-4 w-4 text-primary" />
+                          <span className="text-sm font-bold text-foreground">{item.grade}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
                 
-                {/* Icon on the timeline */}
-                <div className="absolute left-4 top-0 -translate-x-1/2 md:left-1/2 bg-background p-2 rounded-full border-2 border-primary z-10">
-                  {item.icon}
-                </div>
+                {/* Spacer for the other side on desktop */}
+                <div className="hidden md:block md:w-1/2" />
               </div>
             ))}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-// The card component itself
-const EducationCard = ({ degree, institution, period, details, grade, desktopAlign }: typeof educationData[0] & { desktopAlign?: "left" | "right" }) => {
-  const isRightAligned = desktopAlign === 'right';
-  return (
-    <div className={cn(
-        "w-full max-w-sm p-6 bg-card rounded-lg shadow-md hover:shadow-primary/20 transition-shadow duration-300",
-        // On desktop, push card to the edge of its container
-        isRightAligned ? "md:ml-auto" : "md:mr-auto",
-    )}>
-      <p className={cn("text-sm text-muted-foreground", isRightAligned && "md:text-right")}>{period}</p>
-      <h3 className={cn("text-xl font-bold text-foreground mt-1", isRightAligned && "md:text-right")}>{degree}</h3>
-      <div className={cn(
-          "flex items-center mt-2",
-          isRightAligned && "md:justify-end"
-      )}>
-        <Building className="h-4 w-4 mr-2 text-muted-foreground" />
-        <p className="text-md text-primary">{institution}</p>
-      </div>
-      <p className={cn("mt-3 text-muted-foreground", isRightAligned && "md:text-right")}>{details}</p>
-      {grade && (
-        <div className={cn(
-          "flex items-center mt-3 font-semibold",
-          isRightAligned && "md:justify-end"
-        )}>
-           <Award className="h-4 w-4 mr-2 text-primary" />
-          <p>{grade}</p>
-        </div>
-      )}
-    </div>
   );
 }
