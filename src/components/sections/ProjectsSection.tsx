@@ -18,12 +18,12 @@ const projects = [
     image: {
       id: "project-1",
       imageUrl: "/Screenshot (229).png",
-      description: "Screenshot disaster-relief-resource-management",
-      imageHint: "disaster-relief-resource-management"
+      description: "Smart VoterID Verification System",
+      imageHint: "pehchaan"
     },
     tags: ["React.js", "Node.js", "Axios", "Express.js", "MongoDB", "Machine Learning"],
     github: "https://github.com/Aareen098/Pehaachan",
-    live: "https://github.com/Aareen098/Pehaachan",
+    live: "https://pehchaan-two.vercel.app/",
   },
   {
     title: "Vehicle Rental System",
@@ -31,8 +31,8 @@ const projects = [
     image: {
       id: "project-2",
       imageUrl: "/Screenshot (230).png",
-      description: "Screenshot of PhishAware, a phishing awareness simulator.",
-      imageHint: "web application security"
+      description: "vehicle rental system",
+      imageHint: "vehicle rental"
     },
     tags: ["React", "PHP", "MySQL"],
     github: "https://github.com/Aareen098/vehicle-rental",
@@ -43,13 +43,13 @@ const projects = [
     description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
     image: {
       id: "project-2",
-      imageUrl: "",
-      description: "Screenshot of PhishAware, a phishing awareness simulator.",
-      imageHint: "web application security"
+      imageUrl: "/Screenshot (237).png",
+      description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
+      imageHint: "desktop application"
     },
     tags: ["Java", "JavaFX", "JDBC", "MySQL"],
-    github: "https://github.com/Aareen098/Hospital-management-system",
-    live: "https://github.com/Aareen098/Hospital-management-system",
+    github: "https://github.com/Aareen098/Hospital-Management",
+    live: "https://github.com/Aareen098/Hospital-Management",
   },
   
 ];
