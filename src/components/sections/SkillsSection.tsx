@@ -23,7 +23,9 @@ import {
   SiLinux, 
   SiMysql, 
   SiExpress,
-  SiSpringboot
+  SiSpringboot,
+  SiPostgresql,
+  SiDocker
 } from "react-icons/si";
 
 const skills = [
@@ -54,6 +56,14 @@ const skills = [
   {
     name: "Next.js",
     icon: <SiNextdotjs size="4em" className="text-foreground" />,
+  },
+  {
+    name: "PostgreSQL",
+    icon: <SiPostgresql size="4em" className="text-[#4169E1]" />,
+  },
+  {
+    name: "Docker",
+    icon: <SiDocker size="4em" className="text-[#2496ED]" />,
   },
   {
     name: "Python",
