@@ -47,7 +47,7 @@ export function HeroSection() {
               }}
             >
               <Image
-                src="/iimmmgg.jpeg"
+                src="/editied.png"
                 alt="Aareen's professional headshot"
                 fill
                 style={{ objectFit: 'cover' }}

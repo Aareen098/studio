@@ -13,10 +13,36 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
+    title: "Avrit – AI-Powered Multi-Tenant Applicant Tracking System",
+    description: "Avrit is a multi-company hiring platform I built solo. It uses AI to screen CVs and search resumes by meaning, and gives every company its own secure workspace (Spring Boot, React, PostgreSQL, Docker).",
+    image: {
+      id: "project-1",
+      imageUrl: "/Screenshot (313).png",
+      description: "avrit",
+      imageHint: "avrit"
+    },
+    tags: ["React", "Spring-Boot", "PostgreSQL", "RAG", "LLM"],
+    github: "https://github.com/Aareen098/avrit-frontend",
+    live: "https://www.avrit.co.in/",
+  },
+  {
+    title: "StudySphere AI – AI Study Assistant",
+    description: "A full-stack learning platform where students upload PDFs, organise them by subject and get AI summaries, flashcards and quizzes generated from their own notes.",
+    image: {
+      id: "project-2",
+      imageUrl: "/Screenshot (317).png",
+      description: "Study-Sphere AI",
+      imageHint: "Web App"
+    },
+    tags: ["React", "Node.js", "Express.js", "MongoDB", "RAG", "LLM", "Embeddings", "OpenAI"],
+    github: "https://github.com/Aareen098/StudySphere-AI",
+    live: "https://the-study-sphere-ai.vercel.app",
+  },
+  {
     title: "Pehchaan - Voter ID Verification System",
     description: "A MERN-based Voter Verification System, integrating a Machine Learning model for identity validation using attributes such as name, DOB, Aadhaar, and address.",
     image: {
-      id: "project-1",
+      id: "project-3",
       imageUrl: "/Screenshot (229).png",
       description: "Smart VoterID Verification System",
       imageHint: "pehchaan"
@@ -24,32 +50,6 @@ const projects = [
     tags: ["React.js", "Node.js", "Axios", "Express.js", "MongoDB", "Machine Learning"],
     github: "https://github.com/Aareen098/Pehchaan",
     live: "https://pehchaan-two.vercel.app/",
-  },
-  {
-    title: "Vehicle Rental System",
-    description: "The Vehicle Rental System is a web-based application developed using PHP, MySQL, React. It allows users to browse available vehicles and enables admins to manage vehicle listings through CRUD operations.",
-    image: {
-      id: "project-2",
-      imageUrl: "/Screenshot (230).png",
-      description: "vehicle rental system",
-      imageHint: "vehicle rental"
-    },
-    tags: ["React", "PHP", "MySQL"],
-    github: "https://github.com/Aareen098/vehicle-rental",
-    live: "https://github.com/Aareen098/vehicle-rental",
-  },
-  {
-    title: "Hospital Management System",
-    description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL. This application helps manage patients, doctors, appointments, billing, and prescriptions with role-based access control.",
-    image: {
-      id: "project-3",
-      imageUrl: "/Screenshot (237).png",
-      description: "A desktop-based Hospital Management System built using Core Java, JavaFX, JDBC, and MySQL.",
-      imageHint: "desktop application"
-    },
-    tags: ["Java", "JavaFX", "JDBC", "MySQL"],
-    github: "https://github.com/Aareen098/Hospital-Management",
-    live: "https://github.com/Aareen098/Hospital-Management",
   },
 ];
 
@@ -67,8 +67,9 @@ export function ProjectsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {
-            // Robust fallback logic: if imageUrl is missing, look for placeholder by ID, then a hard fallback.
-            const imageUrl = project.image?.imageUrl || PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl || "https://picsum.photos/seed/default/600/400";
+            const imageUrl = project.image?.imageUrl || 
+                             PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl || 
+                             "https://picsum.photos/seed/default/600/400";
 
             return (
               <Card key={project.title} className="flex flex-col overflow-hidden group h-full">

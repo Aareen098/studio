@@ -9,13 +9,22 @@ import { FaNodeJs } from 'react-icons/fa';
 import {
   DiReact,
   DiPython,
-  DiNodejsSmall,
   DiHtml5,
   DiCss3,
   DiJava,
-  DiMongodb, DiLinux, DiMysql,
 } from "react-icons/di";
-import { SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiCplusplus, SiMongodb, SiLinux, SiMysql, SiExpress } from "react-icons/si";
+import { 
+  SiNextdotjs, 
+  SiTailwindcss, 
+  SiTypescript, 
+  SiJavascript, 
+  SiCplusplus, 
+  SiMongodb, 
+  SiLinux, 
+  SiMysql, 
+  SiExpress,
+  SiSpringboot
+} from "react-icons/si";
 
 const skills = [
   {
@@ -37,6 +46,10 @@ const skills = [
   {
     name: "Express.js",
     icon: <SiExpress size="4em" className="text-[gray]" />,
+  },
+  {
+    name: "Spring Boot",
+    icon: <SiSpringboot size="4em" className="text-[#6DB33F]" />,
   },
   {
     name: "Next.js",
