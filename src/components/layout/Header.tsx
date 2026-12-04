@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu, Gem, Download } from "lucide-react";
 import React from "react";
@@ -53,7 +53,7 @@ export function Header() {
             <NavLinks />
           </nav>
           <Button asChild>
-            <Link href="/specialized cv2.pdf" target="_blank" rel="noopener noreferrer">
+            <Link href="/The Aareen Anand Resume.pdf" target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
                 View CV
             </Link>
@@ -68,13 +68,19 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetHeader className="text-left mb-4">
+              <SheetTitle>Navigation</SheetTitle>
+              <SheetDescription className="sr-only">
+                Access different sections of the portfolio.
+              </SheetDescription>
+            </SheetHeader>
             <div className="flex flex-col h-full">
-              <div className="mt-8 flex-grow">
+              <div className="flex-grow">
                 <nav className="flex flex-col gap-4">
                   <NavLinks inSheet />
                 </nav>
               </div>
-              <Button asChild className="w-full">
+              <Button asChild className="w-full mt-auto">
                 <Link href="/Aareen Anand Resume (2).pdf" target="_blank" rel="noopener noreferrer">
                     <Download className="mr-2 h-4 w-4" />
                     View CV

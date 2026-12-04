@@ -67,9 +67,9 @@ export function ProjectsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {
-            const imageUrl = project.image?.imageUrl || 
-                             PlaceHolderImages.find(p => p.id === project.image?.id)?.imageUrl || 
-                             "https://picsum.photos/seed/default/600/400";
+            // Find fallback image if imageUrl is null or missing
+            const fallback = PlaceHolderImages.find(p => p.id === project.image?.id);
+            const imageUrl = project.image?.imageUrl || fallback?.imageUrl || "https://picsum.photos/seed/default/600/400";
 
             return (
               <Card key={project.title} className="flex flex-col overflow-hidden group h-full">

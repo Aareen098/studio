@@ -70,7 +70,7 @@ export function EducationSection() {
                   <div 
                     className={cn(
                       "transition-all duration-300",
-                      index % 2 === 0 ? "md:pr-10" : "md:pl-10"
+                      index % 2 === 0 ? "md:pr-12" : "md:pl-12"
                     )}
                   >
                     <div className="p-6 bg-card rounded-xl border border-border/50 shadow-lg hover:shadow-primary/5 hover:border-primary/20 transition-all">

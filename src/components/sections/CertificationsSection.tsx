@@ -24,6 +24,16 @@ const certifications = [
     issuer: "Simplilearn",
     link: "https://simpli-web.app.link/e/5KNNchDAt0b",
   },
+  {
+    title: "Programming in JAVA",
+    issuer: "iamneo",
+    link: "/JavaNeoColab.pdf",
+  },
+  {
+    title: "Spring-Boot 0 to 1",
+    issuer: "LPU",
+    link: "/12518770_1429_14_08_2026.PDF",
+  },
 ];
 
 export function CertificationsSection() {
